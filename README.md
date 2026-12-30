@@ -6,8 +6,11 @@ Companion materials for *The Agent-Augmented Data Scientist*, published by Packt
 
 - [Chapter 1](chapters/chapter_01/README.md) — Find an opportunity for agent augmentation.
 - [Chapter 2](chapters/chapter_02/README.md) — Build your team's shared analytical foundation.
+- [Chapter 3](chapters/chapter_03/README.md) — Turn a stakeholder request into a problem brief and an analysis plan.
+- [Chapter 4](chapters/chapter_04/README.md) — Investigate the data, verify a calculation, and decide which comparisons to pursue.
+- [Chapter 5](chapters/chapter_05/README.md) — Choose a statistical approach, check the results, and review what the evidence supports.
 
-Materials for Chapters 3–12 will be added as they are ready.
+Materials for Chapters 6–12 will be added as they are ready.
 
 ## Terms used in this book
 

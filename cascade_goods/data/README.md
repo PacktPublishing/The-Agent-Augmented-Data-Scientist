@@ -18,7 +18,7 @@ Update `last_reviewed` after reviewing both this README and the accompanying
 - **Currency:** All monetary amounts are in US dollars (USD).
 - **Time:** Order timestamps are interpreted as UTC. The CSV stores them without a timezone offset; `order_date` is the UTC date portion.
 - **Coverage:** Recorded orders span January 1, 2024 through December 31, 2025. Earlier purchase history is not provided.
-- **Snapshot:** Customer account statuses and current catalog attributes are as of December 31, 2025. Current catalog prices and availability do not describe historical changes.
+- **Snapshot:** Customer account statuses, order statuses, recorded refunds, and current catalog attributes are as of December 31, 2025. Current catalog prices and availability do not describe historical changes.
 
 ## Tables and relationships
 

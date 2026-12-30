@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!--
+  Run report template, shared by data-investigation and data-exploration.
+  Save as report.html in the run folder; rebuild it after each group of checks.
+  Replace every {{placeholder}} and delete these comments and any unused blocks.
+  - Main view: one-line takeaways, one chart or a small table (about 10 rows) per section.
+  - Full tables, notes, and query or evidence links go inside <details>.
+  - Use plain words; explain plan labels and check IDs where they appear.
+  - Flags pair a symbol with a word: 🔴 Blocks, 🟡 Caveat or Open, ✅ Fine.
+  - Embed each chart as a base64 SVG data URI so the report opens in any viewer, and link its PNG export.
+    Other links are relative to the run folder. Show aggregates only.
+  - Keep the report in the run folder. Do not publish it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Short run title}}</title>
+<style>
+    :root { --text: #17324D; --muted: #5B6B7B; --line: #E5E7EB; --panel: #F7F8FA;
+            --red: #B42318; --amber: #B54708; --green: #027A48; }
+    body { margin: 0; background: #FFFFFF; color: var(--text);
+           font: 15px/1.5 "DejaVu Sans", system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 19px; margin: 40px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+    h3 { font-size: 16px; margin: 24px 0 8px; }
+    .meta, .note { color: var(--muted); font-size: 13px; }
+    .question { font-size: 16px; margin: 8px 0; }
+    .bottom-line { background: var(--panel); border-left: 4px solid var(--text);
+                   padding: 12px 16px; margin: 16px 0; font-size: 16px; }
+    .takeaway { font-weight: 600; margin: 4px 0 12px; }
+    table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 14px; }
+    th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--panel); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .flag { white-space: nowrap; font-weight: 600; }
+    .blocks { color: var(--red); } .caveat { color: var(--amber); } .fine { color: var(--green); }
+    figure { margin: 8px 0 12px; }
+    figure img { max-width: 100%; height: auto; border: 1px solid var(--line); }
+    figcaption { color: var(--muted); font-size: 13px; }
+    details { margin: 8px 0 16px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+    summary { cursor: pointer; color: var(--muted); }
+    nav a { margin-right: 12px; }
+    a { color: #0072B2; }
+</style>
+</head>
+<body>
+<main>
+
+<h1>{{Short run title}}</h1>
+<p class="question"><strong>Question:</strong> {{Business question in one sentence.}}
+    <strong>This round:</strong> {{How this round serves it, and its depth: quick look or full analysis.}}</p>
+<p class="meta">{{Plan and revision}} · {{Stage: data investigation or exploration}} · {{Run folder}} · {{Run date}} · Stops at {{review point}}</p>
+<nav class="meta">
+    <a href="#summary">Summary</a>
+    <a href="#section-1">{{Section 1 name}}</a>
+    <a href="#run-details">Run details</a>
+</nav>
+
+<!-- ===== Summary: one screen ===== -->
+<h2 id="summary">Summary</h2>
+<p class="bottom-line">{{One or two sentences: what the data supports and what it does not.}}</p>
+
+<table>
+    <thead><tr><th>Flag</th><th>Check or finding</th><th>Result in one line</th><th></th></tr></thead>
+    <tbody>
+        <tr><td class="flag blocks">🔴 Blocks</td><td>{{Plain description}}</td><td>{{Result with one number}}</td><td><a href="#section-1">Section</a></td></tr>
+        <tr><td class="flag caveat">🟡 Caveat</td><td>{{Plain description}}</td><td>{{Result with one number}}</td><td><a href="#section-1">Section</a></td></tr>
+        <tr><td class="flag caveat">🟡 Open</td><td>{{Question the sources cannot answer}}</td><td>{{Who can answer it}}</td><td><a href="#section-1">Section</a></td></tr>
+        <tr><td class="flag fine">✅ Fine</td><td>{{Plain description}}</td><td>{{Result with one number}}</td><td><a href="#section-1">Section</a></td></tr>
+    </tbody>
+</table>
+
+<h3>Decisions needed</h3>
+<!-- Only decisions that block the next step. -->
+<ol>
+    <li><strong>{{Decision}}.</strong> Options: {{options in one sentence}}. <em>Recommended: {{option and why, in one sentence}}.</em></li>
+</ol>
+
+<h3>Defaults I will use unless you object</h3>
+<ul>
+    <li>{{Minor choice}}</li>
+</ul>
+
+<h3>Recommended next step</h3>
+<p>{{The check you recommend and why, in one or two sentences.}}</p>
+
+<!-- ===== One section per group of checks or exploration question. Copy as needed. ===== -->
+<h2 id="section-1">{{Section name, e.g. Who is in each planned group}}</h2>
+<p class="takeaway"><span class="flag blocks">🔴</span> {{One-line takeaway with the key number.}}</p>
+<figure>
+    <img src="data:image/svg+xml;base64,{{base64-encoded charts/chart_name.svg}}" alt="{{What the chart shows}}">
+    <figcaption>{{Population, period, and one caveat.}} <a href="charts/{{chart_name}}.png">PNG (300 DPI)</a></figcaption>
+</figure>
+<table>
+    <thead><tr><th>{{Group}}</th><th>{{Customers}}</th><th>{{Share}}</th></tr></thead>
+    <tbody>
+        <tr><td>{{Row}}</td><td class="num">{{1,234}}</td><td class="num">{{12.3%}}</td></tr>
+    </tbody>
+</table>
+<details>
+    <summary>Details: full table, method, and evidence</summary>
+    <p>{{What was checked, population, filters, and denominator. What this does and does not show.}}</p>
+    <!-- Full table here if it is longer than the main view. -->
+    <p class="note">Query: <a href="queries/{{query}}.sql">queries/{{query}}.sql</a> · Evidence: <a href="evidence/{{result}}.csv">evidence/{{result}}.csv</a></p>
+</details>
+
+<!-- ===== Run details ===== -->
+<h2 id="run-details">Run details</h2>
+<details>
+    <summary>Inputs, environment, and how to reproduce</summary>
+    <table>
+        <thead><tr><th>Input</th><th>Path or version</th></tr></thead>
+        <tbody>
+            <tr><td>{{Plan}}</td><td>{{Path and revision}}</td></tr>
+            <tr><td>{{Data}}</td><td>{{Path and snapshot}}</td></tr>
+        </tbody>
+    </table>
+    <p class="note">{{Harness, model, skill-loading method, runtime versions.}} Reproduce: {{commands}}.
+        Full record: <a href="investigation_log.md">investigation_log.md</a>{{, exploration_findings.md}}.</p>
+</details>
+
+</main>
+</body>
+</html>
