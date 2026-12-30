@@ -32,6 +32,8 @@ CG has no subscription cancellation or contract expiry that signals when a custo
 
 The customer relationship spans CG's website, mobile app, and physical stores. An existing store customer making their first app purchase is adopting another channel, rather than becoming a new customer to CG.
 
+CG's loyalty program is free. Customers choose whether to join, and can do so when they create an account. The available data records membership but not the date a customer joined.
+
 Purchasing follows US retail seasonality, with higher order volumes around Black Friday and the December holidays. These events create opportunities for customers to return for gifts or planned purchases, so a seasonal return should not automatically be interpreted as year-round purchasing behavior.
 
 ## Orders and customer value
